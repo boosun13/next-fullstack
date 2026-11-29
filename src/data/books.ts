@@ -1,5 +1,5 @@
 import "server-only";
-import type { Prisma } from "@/generated/prisma/client";
+import type { BookStatus, Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 
 const bookListSelect = {
@@ -15,6 +15,21 @@ export async function getBooks() {
   return prisma.book.findMany({
     select: bookListSelect,
     orderBy: { createdAt: "desc" },
+  });
+}
+
+export type CreateBookInput = {
+  title: string;
+  author: string;
+  status?: BookStatus;
+  rating?: number | null;
+  memo?: string | null;
+};
+
+export async function createBook(input: CreateBookInput) {
+  return prisma.book.create({
+    data: input,
+    select: bookListSelect,
   });
 }
 
