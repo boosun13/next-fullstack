@@ -1,4 +1,4 @@
-import { Heading, Link, Stack, Text } from "@chakra-ui/react";
+import { Button, Heading, Link, Stack, Text } from "@chakra-ui/react";
 import NextLink from "next/link";
 import { Suspense } from "react";
 import { BookList } from "@/components/book-list";
@@ -19,6 +19,10 @@ export default function Home() {
       <Text>
         Next.js・Prisma・Postgres で作る CRUD アプリの学習用プロジェクトです。
       </Text>
+
+      <Button asChild colorPalette="blue" alignSelf="flex-start">
+        <NextLink href="/books/new">＋ 本を登録する</NextLink>
+      </Button>
 
       <Suspense fallback={<Text color="fg.muted">読み込み中…</Text>}>
         <Books />
